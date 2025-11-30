@@ -1,0 +1,19 @@
+// build.gradle (Projet Racine - CORRIGÉ)
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // AGP compatible SDK 34
+        classpath "com.android.tools.build:gradle:8.2.2" 
+    }
+}
+
+// 🛑 LE BLOC 'allprojects' A ÉTÉ RETIRÉ ENTIÈREMENT 🛑
+// La déclaration des dépôts est maintenant gérée uniquement dans settings.gradle
+// via dependencyResolutionManagement.
+
+// Vous pouvez ajouter ici la section 'task clean' si vous en avez une,
+// mais L'ESSENTIEL est que la section 'allprojects' n'est plus là.

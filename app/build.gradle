@@ -1,0 +1,106 @@
+// Fichier de construction (build.gradle) pour le module d'application
+
+plugins {
+    id 'com.android.application'
+    // Le plugin 'org.jetbrains.kotlin.android' a été retiré car le projet est en Java pur, 
+    // ce qui résout l'erreur "Plugin not found".
+}
+
+android {
+    namespace 'org.vosk.demo'
+    compileSdk 34
+    compileSdkVersion 34 
+
+    defaultConfig {
+        applicationId "org.vosk.demo"
+        minSdk 21 
+        targetSdk 34
+        versionCode 1
+        versionName "1.1" 
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
+        // CRITIQUE : Limiter les ABIs pour réduire la taille de l'APK (Vosk et ONNX)
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a' 
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true 
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    // Le bloc 'kotlinOptions' a été retiré.
+    
+    // =======================================================
+    // *** CORRECTION CRITIQUE POUR ONNX RUNTIME (ORT) ***
+    // =======================================================
+    // Solution à l'erreur "ORT_INVALID_PROTOBUF". Empêche la compression des fichiers modèles et binaires.
+    aaptOptions {
+        // Ajout de 'bin' pour le modèle renommé (phi3-mini-4k.bin), ainsi que d'autres extensions courantes.
+        noCompress 'bin', 'onnx', 'tflite', 'lite', 'json'
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // CRITIQUE : Gestion des conflits des fichiers natifs (libjnidispatch.so)
+    packagingOptions {
+        resources {
+            excludes += [
+                'META-INF/LICENSE.txt', 
+                'META-INF/NOTICE.txt', 
+                'META-INF/LICENSE', 
+                'META-INF/NOTICE', 
+                'META-INF/*.kotlin_module',
+                'META-INF/DEPENDENCIES',
+                'META-INF/versions/9/module-info.class' 
+            ]
+        }
+        
+        jniLibs {
+            useLegacyPackaging = true
+            // CRITIQUE : Indiquer de toujours prendre la première occurrence de 'libjnidispatch.so'
+            // Cela résout les conflits entre les librairies qui embarquent JNA (comme Vosk).
+            pickFirsts += ['**/libjnidispatch.so']
+        }
+    }
+}
+
+dependencies {
+
+    // Dépendances de base Android
+    implementation 'androidx.core:core:1.12.0' // Passage de core-ktx à core pour un projet Java pur
+    implementation 'androidx.appcompat:appcompat:1.7.1' 
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.annotation:annotation-experimental:1.5.0' 
+
+    // --- VOSK ASR & JNA ---
+    implementation 'net.java.dev.jna:jna:5.13.0@aar'
+    implementation 'com.alphacephei:vosk-android:0.3.70@aar' 
+
+    // --- PHI-3 LLM & ONNX Runtime ---
+    // Utilisation de la version 1.16.0-rc1
+    implementation('com.microsoft.onnxruntime:onnxruntime-android:1.16.0-rc1') { 
+        exclude group: 'net.java.dev.jna', module: 'jna'
+    }
+
+    // Dépendance Gson pour la gestion du tokenizer
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // --- Modules Locaux ---
+    implementation project(':models') 
+
+    // Tests
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}

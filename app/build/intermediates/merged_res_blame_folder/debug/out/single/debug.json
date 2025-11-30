@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-merged_res-32:\\drawable-ldpi_icon.png.flat",
+        "source": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-main-34:\\drawable-ldpi\\icon.png"
+    },
+    {
+        "merged": "org.vosk.demo.app-merged_res-32:/layout_main.xml.flat",
+        "source": "org.vosk.demo.app-main-34:/layout/main.xml"
+    },
+    {
+        "merged": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-merged_res-32:\\layout_main.xml.flat",
+        "source": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-main-34:\\layout\\main.xml"
+    },
+    {
+        "merged": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-merged_res-32:\\drawable-mdpi_icon.png.flat",
+        "source": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-main-34:\\drawable-mdpi\\icon.png"
+    },
+    {
+        "merged": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-merged_res-32:\\drawable-hdpi_icon.png.flat",
+        "source": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-main-34:\\drawable-hdpi\\icon.png"
+    },
+    {
+        "merged": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-merged_res-32:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\daemon\\9.0-milestone-1\\org.vosk.demo.app-main-34:\\xml\\data_extraction_rules.xml"
+    }
+]

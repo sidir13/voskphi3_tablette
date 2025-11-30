@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <TextView
+        android:id="@+id/system_stats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:background="#E8F5E9"
+        android:padding="8dp"
+        android:text="📊 STATS SYSTÈME\nChargement..."
+        android:textSize="10sp"
+        android:textColor="#1B5E20"
+        android:fontFamily="monospace"
+        android:elevation="4dp" />
+
+    <LinearLayout
+        android:id="@+id/status_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_below="@id/system_stats"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp">
+
+        <TextView
+            android:id="@+id/status_vosk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔴 Vosk : Initialisation..."
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:background="#FFEBEE"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/status_phi3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🟡 Phi-3 : Non initialisé"
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:background="#FFF3E0" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/result_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_below="@id/status_container"
+        android:layout_marginTop="12dp"
+        android:background="#FFFFFF"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/result_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Prêt pour la reconnaissance vocale..."
+            android:textSize="14sp"
+            android:textColor="#000000" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/indicator_wake_word"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/result_scroll"
+        android:layout_marginTop="8dp"
+        android:text="En attente du mot-clé: hello"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#424242"
+        android:padding="8dp"
+        android:background="#CFD8DC"
+        android:gravity="center" />
+
+    <Button
+        android:id="@+id/recognize_mic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/indicator_wake_word"
+        android:layout_marginTop="8dp"
+        android:text="Chargement..."
+        android:textSize="16sp"
+        android:enabled="false"
+        android:backgroundTint="#2196F3" />
+
+    <LinearLayout
+        android:id="@+id/ratios_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_below="@id/recognize_mic"
+        android:layout_marginTop="12dp">
+
+        <TextView
+            android:id="@+id/ratio_local_display"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ratio LOCAL 1s/Total: Calcul..."
+            android:textSize="13sp"
+            android:padding="8dp"
+            android:background="#E3F2FD"
+            android:textColor="#0D47A1"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/ratio_global_display"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ratio GLOBAL 0s/Total: Prêt."
+            android:textSize="13sp"
+            android:padding="8dp"
+            android:background="#F3E5F5"
+            android:textColor="#4A148C" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/chat_input_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@id/ratios_container"
+        android:layout_marginTop="12dp">
+
+        <EditText
+            android:id="@+id/chat_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Entrez un message..."
+            android:inputType="text"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <Button
+            android:id="@+id/send_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Envoyer"
+            android:backgroundTint="#4CAF50" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/view_db_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/chat_input_container"
+        android:layout_marginTop="8dp"
+        android:text="📊 Voir la base de données"
+        android:backgroundTint="#FF9800" />
+
+    <ScrollView
+        android:id="@+id/chat_response_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/view_db_button"
+        android:layout_marginTop="8dp"
+        android:background="#FFFFFF"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/chat_response"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Réponses et logs apparaîtront ici..."
+            android:textSize="12sp"
+            android:textColor="#424242"
+            android:fontFamily="monospace" />
+    </ScrollView>
+
+</RelativeLayout>

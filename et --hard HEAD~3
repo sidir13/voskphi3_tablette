@@ -1,0 +1,63 @@
+[33mc444fcf[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m remove large hprof file
+[33m14c10ae[m Added LLM part
+[33me023957[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m Simply gradle and bump dependency
+[33m443b293[m Bring back jna dependency
+[33me921001[m Bump android sdk to 33
+[33mc4b7907[m Bump gradle to 7.3
+[33ma4febb2[m Update Vosk version and remove jna dependency (autoimported anyway)
+[33me84416c[m Merge pull request #193 from tomlud123/fix_button
+[33m0ec85a8[m fix pause/continue button text
+[33mb003565[m Vosk is now on mavencentral
+[33meafed04[m added new repositories
+[33mef18550[m deleted jcenter (deprecated)
+[33mb1b8957[m upgrade gradle version, target sdk and fix manifest for android 12
+[33m248f40d[m[33m ([m[1;33mtag: [m[1;33m2021-04[m[33m)[m Updated to latest android API
+[33m72cc771[m Easier way to deploy files
+[33mb5a74d7[m Fix lint warnings
+[33m8da43b9[m Unify with new JNA library
+[33m1725bde[m No need for words anymore, they are inside the grammar
+[33m49d0ad7[m Update en-us small model to 0.15
+[33m0d0a3ec[m New grammar syntax
+[33m76f4814[m Add proguard rules
+[33mf92790c[m Merge pull request #102 from xerus2000/patch-1
+[33md47f851[m Link to releases in README.md
+[33md0964d9[m Bump vosk version
+[33m4854ecf[m No need to load JNI from activity anymore
+[33m4d749b1[m Put aar on jcenter
+[33m49a3534[m Move docs to vosk website
+[33mdb77c0e[m Update README.md
+[33m2e826fc[m Update the AAR and use 2.0 layout
+[33md8b0d1f[m Update to vosk 0.3.8
+[33m7af1a1e[m Rebuild aar
+[33m2bce1b1[m Update README.md
+[33me35a414[m Vosk demo
+[33ma52ae0f[m Added x86 aar
+[33m571a928[m[33m ([m[1;33mtag: [m[1;33m2020-05[m[33m)[m Ui improvements and demo for words grammar
+[33ma4bea3a[m Update for configurable logging
+[33m7c1caee[m Update to latest vosk-api
+[33m0ff6dc9[m Merge pull request #46 from abouquet/need-ref-doc-for-model
+[33m8ec39e5[m doc: add warning documentation on Model object
+[33m06a5974[m Merge pull request #44 from siddiqaa/patch-1
+[33m2369669[m Update README.md
+[33m8cea8fa[m Update to latest vosk api
+[33m85229a4[m Add note about model update
+[33m5732952[m Update license. Fixes issue #22.
+[33m83b23cf[m[33m ([m[1;33mtag: [m[1;33m2020-01[m[33m)[m More flexible load of the model
+[33mf28b269[m Update to reuse symbol table from teh grammar
+[33mb94eab1[m Update README.md
+[33m3934e8b[m[33m ([m[1;33mtag: [m[1;33m2019-11[m[33m)[m Update for lookahead in kaldi
+[33m93ef15e[m Fix symtab read issue #8
+[33m1b7bb97[m Update to fix some lint warnings
+[33md06b638[m Update x86_64 instruction set
+[33mab26c93[m Add x86 library
+[33m23c1883[m Add note about Chinese language
+[33mfb812bb[m arm64 in aar
+[33me4053d6[m[33m ([m[1;33mtag: [m[1;33m2019-09[m[33m)[m Much more compact ngram fsts
+[33m53b2caa[m Simplify UI configuration
+[33m221decd[m Reorder methods
+[33m390cb15[m Separate buttons for file and microphone
+[33m570ebe7[m Lookahead model
+[33m0a32498[m Simplify the decoder API
+[33m965f34a[m Update for single file decoding
+[33m775ee6f[m Update README
+[33mc04648e[m Initial import

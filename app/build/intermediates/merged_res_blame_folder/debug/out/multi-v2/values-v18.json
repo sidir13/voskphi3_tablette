@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "org.vosk.demo.app-mergeDebugResources-30:/values-v18/values-v18.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\User.DESKTOP-R6U6E5L\\.gradle\\caches\\9.0-milestone-1\\transforms\\d1db8c98da3723ec35a4a1155f25d683\\transformed\\appcompat-1.7.1\\res\\values-v18\\values-v18.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "48",
+                        "endOffsets": "99"
+                    }
+                }
+            ]
+        }
+    ]
+}

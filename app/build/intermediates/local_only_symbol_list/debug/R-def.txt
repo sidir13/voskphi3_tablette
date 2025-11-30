@@ -1,0 +1,35 @@
+R_DEF: Internal format may change without notice
+local
+drawable icon
+id chat_input
+id chat_input_container
+id chat_response
+id chat_response_scroll
+id indicator_wake_word
+id ratio_global_display
+id ratio_local_display
+id ratios_container
+id recognize_mic
+id result_scroll
+id result_text
+id send_button
+id status_container
+id status_phi3
+id status_vosk
+id system_stats
+id view_db_button
+layout main
+string app_name
+string continueRecognition
+string failed
+string pause
+string preparing
+string ready
+string recognize_file
+string recognize_microphone
+string say_something
+string starting
+string stop_file
+string stop_microphone
+style VoskAppTheme
+xml data_extraction_rules
